@@ -18,4 +18,11 @@ def main(page: ft.Page):
   page.update()
  locations = ft.Dropdown(label = "choose location for trip", on_select = show_spot, options = [ft.dropdown.Option("brisbane city"),ft.dropdown.Option("moogerah dam"),ft.dropdown.Option("stanthorpe"),ft.dropdown.Option("proston"),ft.dropdown.Option("wurrumbungles"),ft.dropdown.Option("lake maroon"),ft.dropdown.Option("bribie island")])
  page.add (ft.Row([ft.Column([sky_Text, bortle_text, locations, bortle_slider], width = 400), ft.Image(src = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/960px-ESO-VLT-Laser-phot-33a-07.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail", width = 600, border_radius = 20 )]))
+ def colour_changer(b)
+  page.add(ft.ElevatedButton("turn screen red", on_click = colour_changer))
+  if page.bgcolor = "#2B40000":
+   page.bgcolor = "#111111"
+  else:
+   page.add(ft.ElevatedButton("turn screen red", on_click =colour_changer)page.bgcolor = "#2B40000"
+   page.update()
 ft.run(main)
