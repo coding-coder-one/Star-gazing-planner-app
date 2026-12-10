@@ -17,7 +17,7 @@ def main(page: ft.Page):
   sky_Text.value = spots[locations.value] 
   page.update()
  locations = ft.Dropdown(label = "choose location for trip", on_select = show_spot, options = [ft.dropdown.Option("brisbane city"),ft.dropdown.Option("reset location options"),ft.dropdown.Option("moogerah dam"),ft.dropdown.Option("stanthorpe"),ft.dropdown.Option("proston"),ft.dropdown.Option("wurrumbungles"),ft.dropdown.Option("lake maroon"),ft.dropdown.Option("bribie island")])
- checkbox_variable = (ft.Checkbox("telescope"), ft.Checkbox("eyepeices"), ft.Checkbox("filters"), ft.Checkbox("focal reducer"), ft.Checkbox("finderscope"), ft.Checkbox("battery"), ft.Checkbox("cables"), ft.Checkbox("counter weights"))
+ checkbox_variable = ft.Row([ft.Checkbox("telescope"), ft.Checkbox("eyepeices"), ft.Checkbox("filters"), ft.Checkbox("focal reducer"), ft.Checkbox("finderscope"), ft.Checkbox("battery"), ft.Checkbox("cables"), ft.Checkbox("counter weights")], wrap = True)
  page.add (ft.Row([ft.Column([sky_Text, bortle_text, locations, checkbox_variable, bortle_slider], width = 400), ft.Image(src = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/960px-ESO-VLT-Laser-phot-33a-07.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail", width = 600, border_radius = 20 )]))
  def colour_changer(b):
   if str(page.bgcolor) == "#660000":
@@ -26,5 +26,5 @@ def main(page: ft.Page):
    page.bgcolor = "#660000"
    page.update()
  button_red = page.add(ft.Button("turn screen red", bgcolor = "red",on_click =colour_changer))
-ft.run(main)
+ ft.run(main)
 
