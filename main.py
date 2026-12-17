@@ -26,5 +26,5 @@ def main(page: ft.Page):
    page.bgcolor = "#660000"
    page.update()
  button_red = page.add(ft.Button("turn screen red", bgcolor = "red",on_click =colour_changer))
- ft.run(main)
+ft.run(main, view="web_browser", port=8550)
 
